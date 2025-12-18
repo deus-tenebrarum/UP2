@@ -1,0 +1,89 @@
+﻿<Window x:Class="prila.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мастер пол - Управление партнёрами"
+        Height="750"
+        Width="1100"
+        MinHeight="600"
+        MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        FontFamily="Segoe UI"
+        Icon="Resources/floor.ico">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка с логотипом -->
+        <Border Background="{StaticResource SecondaryBrush}" 
+                Grid.Row="0"
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Логотип компании -->
+                <StackPanel Grid.Column="0" 
+                            Orientation="Horizontal" 
+                            VerticalAlignment="Center">
+                    <!-- Иконка логотипа -->
+                    <Border Width="50" Height="50" 
+                            CornerRadius="8" 
+                            Background="{StaticResource PrimaryBrush}"
+                            Margin="0,0,15,0">
+                        <Image Source="Resources/floor.ico" 
+                               Width="32" Height="32"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+                    
+                    <!-- Название компании -->
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Мастер пол"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock Text="Напольные покрытия"
+                                   FontSize="12"
+                                   Foreground="{StaticResource LightTextBrush}"
+                                   Margin="0,-2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Заголовок страницы -->
+                <TextBlock x:Name="PageTitle"
+                           Grid.Column="1"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           FontSize="18"
+                           Foreground="{StaticResource LightTextBrush}"
+                           Text="Партнёры"/>
+
+                <!-- Кнопки управления -->
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button x:Name="BtnAdd"
+                            Content="➕ Добавить партнёра"
+                            Style="{StaticResource AccentButton}"
+                            Click="BtnAdd_Click"
+                            Margin="0,0,10,0"/>
+                    <Button x:Name="BtnRefresh"
+                            Content="🔄 Обновить"
+                            Style="{StaticResource DefaultButton}"
+                            Click="BtnRefresh_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Основное содержимое -->
+        <Frame x:Name="MainFrame"
+               Grid.Row="1"
+               NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
